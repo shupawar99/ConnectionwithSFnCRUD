@@ -1,0 +1,174 @@
+<mvc:View
+    controllerName="sfdemoui.controller.EmployeeInfomation"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:tnt="sap.tnt"
+    xmlns:vm="sap.ui.fl.variants"
+    xmlns:columnmenu="sap.m.table.columnmenu"
+    xmlns:p="sap.m.plugins"
+    xmlns:dnd="sap.ui.core.dnd"
+    height="100%"
+>
+    <tnt:ToolPage id="toolPage">
+        <tnt:header>
+            <tnt:ToolHeader>
+                <Image
+                    height="1.5rem"
+                    class="sapUiSmallMarginBegin"
+                    src="https://www.sap.com/dam/application/shared/logos/sap-logo-svg.svg"
+                />
+                <Title
+                    level="H1"
+                    text="Employee Infomation"
+                    wrapping="false"
+                    id="productName"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="Disappear" />
+                    </layoutData>
+                </Title>
+                <Text
+                    text="Details about employee"
+                    wrapping="false"
+                    id="secondTitle"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="Disappear" />
+                    </layoutData>
+                </Text>
+                <ToolbarSpacer />
+                <SearchField
+                    width="25rem"
+                    id="searchField"
+                    search=".onEmployeeSearch">
+
+                    <layoutData>
+                        <OverflowToolbarLayoutData
+                            priority="Low"
+                            group="1"/>
+                    </layoutData>
+
+                </SearchField>
+                <ToolbarSpacer />
+                <Avatar
+                    src="test-resources/sap/tnt/images/Woman_avatar_01.png"
+                    displaySize="XS"
+                    tooltip="Profile"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Avatar>
+            </tnt:ToolHeader>
+        </tnt:header>
+        <tnt:mainContents>
+            <ScrollContainer
+                id="root1"
+                horizontal="false"
+                vertical="true"
+                height="100%"
+                class="sapUiMediumMargin"
+            >
+
+                <Table
+                    id="idEmployeeTable"
+                    inset="false"
+                    growing="true"
+                    alternateRowColors="true"
+                    growingThreshold="10"
+                    mode="SingleSelectLeft"
+                    growingScrollToLoad="false"
+                    items="{
+                    path: '/EmpJob',
+                    sorter: {
+                        path: 'userId'
+                    }
+                }"
+                >
+                    <headerToolbar>
+                        <OverflowToolbar>
+                            <content>
+                                <Title
+                                    text="Employees"
+                                    level="H2"
+                                />
+                                <ToolbarSpacer />
+                                <Button
+                                    text="Create"
+                                    icon="sap-icon://add"
+                                    type="Emphasized"
+                                    press=".onCreateEmployee"
+                                />
+
+                                <Button
+                                    text="Update"
+                                    icon="sap-icon://edit"
+                                    press=".onUpdateEmployee"
+                                />
+
+                                <Button
+                                    text="Delete"
+                                    icon="sap-icon://delete"
+                                    type="Reject"
+                                    press=".onDeleteEmployee"
+                                />
+                                
+                            </content>
+                        </OverflowToolbar>
+                    </headerToolbar>
+
+                    <infoToolbar>
+                        <OverflowToolbar>
+                            <Label text="Basic Employee Information" />
+                        </OverflowToolbar>
+                    </infoToolbar>
+
+                    <columns>
+                        <Column width="10em">
+                            <Text text="User ID" />
+                        </Column>
+
+                        <Column width="12em">
+                            <Text text="Business Unit" />
+                        </Column>
+
+                        <Column width="12em">
+                            <Text text="Company" />
+                        </Column>
+
+                        <Column width="15em">
+                            <Text text="Job Title" />
+                        </Column>
+
+                        <Column width="12em">
+                            <Text text="Location" />
+                        </Column>
+
+                        <Column width="12em">
+                            <Text text="Timezone" />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem vAlign="Middle">
+                            <cells>
+                                <ObjectIdentifier title="{userId}" />
+
+                                <Text text="{businessUnit}" />
+
+                                <Text text="{company}" />
+
+                                <Text text="{jobTitle}" />
+
+                                <Text text="{location}" />
+
+                                <Text text="{timezone}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </ScrollContainer>
+        </tnt:mainContents>
+    </tnt:ToolPage>
+</mvc:View>

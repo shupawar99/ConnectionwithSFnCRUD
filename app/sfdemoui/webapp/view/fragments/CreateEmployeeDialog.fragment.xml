@@ -1,0 +1,61 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="createEmployeeDialog"
+        title="Create Employee"
+        contentWidth="30rem">
+
+        <content>
+            <VBox class="sapUiMediumMargin">
+
+                <Label text="User ID"/>
+                <Input
+                    value="{employeeCreate>/userId}"
+                    placeholder="Enter User ID"/>
+
+                <Label text="Business Unit"/>
+                <Input
+                    value="{employeeCreate>/businessUnit}"
+                    placeholder="Enter Business Unit"/>
+
+                <Label text="Company"/>
+                <Input
+                    value="{employeeCreate>/company}"
+                    placeholder="Enter Company"/>
+
+                <Label text="Job Title"/>
+                <Input
+                    value="{employeeCreate>/jobTitle}"
+                    placeholder="Enter Job Title"/>
+
+                <Label text="Location"/>
+                <Input
+                    value="{employeeCreate>/location}"
+                    placeholder="Enter Location"/>
+
+                <Label text="Timezone"/>
+                <Input
+                    value="{employeeCreate>/timezone}"
+                    placeholder="Enter Timezone"/>
+
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                text="Submit"
+                type="Emphasized"
+                press=".onSubmitCreateEmployee"/>
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="Cancel"
+                press=".onCloseCreateDialog"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>
